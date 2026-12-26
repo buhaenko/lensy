@@ -26,7 +26,8 @@ jobs:
   release:
     needs: check
     if: needs.check.outputs.exists != 'true'
-    runs-on: macos-15
+    # Intel: its own queue; the arm64 one sometimes has no free machine for a long time. The app is universal either way.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
